@@ -125,7 +125,7 @@ static void chucNangNapMau(QuanLyTour& ql) {
 }
 
 int main() {
-    khoiTaoConsole(); 
+
     QuanLyTour ql;
     try {
         for (;;) {
