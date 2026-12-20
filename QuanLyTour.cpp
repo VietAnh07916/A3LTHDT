@@ -7,7 +7,6 @@
 using namespace std;
 using nhap::dinhDangTien;
 
-// hop dong tour 
 int HopDongTour::demMa_ = 0;
 
 
@@ -55,7 +54,6 @@ void HopDongTour::in() const {
          << "==========================================\n";
 }
 
-// quan li tour 
 const ThanhPhanTour& QuanLyTour::themGoc(unique_ptr<ThanhPhanTour> p) {
     goc_.push_back(move(p));
     return *goc_.back();
