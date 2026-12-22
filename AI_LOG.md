@@ -1,5 +1,5 @@
 NHẬT KÝ SỬ DỤNG AI (ĐỀ TÀI 8 – QUẢN LÝ TOUR VÀ HỢP ĐỒNG TOUR DU LỊCH)
-Công cụ AI sử dụng: Claude và Gemini
+Công cụ AI sử dụng: Claude, Gemini và Chatgpt
 
 1. Kiểm tra yêu cầu đề tài: Sau khi lên khung chức năng cho bài (tạo dịch vụ, tạo gói tour, thêm thành phần, in cây gói, tính giá theo số khách, lập hợp đồng), nhờ AI đối chiếu lại với đề bài để xem đã đủ ý chưa và còn thiếu trường hợp nào không. Tự chạy lại toàn bộ menu trên Dev-C++ để kiểm tra luồng hoạt động.
 
