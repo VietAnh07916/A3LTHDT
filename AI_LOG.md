@@ -1,5 +1,5 @@
 NHẬT KÝ SỬ DỤNG AI
-- Lần 1: Tìm hiểu về hàm hủy ảo (Vitual Destructor)
+## Lần 1: Tìm hiểu về hàm hủy ảo (Vitual Destructor)
 - Công cụ AI sử dụng:ChatGPT.
 - Câu hỏi: Tại sao cần sử dụng hàm hủy ảo?
 - Nội dung AI hỗ trợ: Giải thích khái niệm hàm hủy ảo, cách hoạt động của từ khóa virtual trong hàm hủy và vai trò của hàm hủy ảo khi sử dụng tính kế thừa và con trỏ lớp cơ sở.
@@ -14,8 +14,8 @@ NHẬT KÝ SỬ DỤNG AI
 - Lý do:
 + Hàm hủy ảo giúp tránh tình trạng chỉ gọi hàm hủy của lớp cơ sở khi xóa đối tượng lớp dẫn xuất thông qua con trỏ lớp cơ sở.
 + Đảm bảo tài nguyên được giải phóng đầy đủ, hạn chế rò rỉ bộ nhớ và giúp chương trình hoạt động an toàn hơn.
-Lần 2: Tìm hiểu về lớp ngoại lệ LoiTour
-- Công cụ: Claude.
+## Lần 2: Tìm hiểu về lớp ngoại lệ LoiTour
+- Công cụ: ChatGPT.
 - Câu hỏi: Tại sao cần tạo lớp LoiTour khi đã có runtime_error?
 - Nội dung AI hỗ trợ: Giải thích về ngoại lệ tự định nghĩa trong C++, cách xây dựng một lớp ngoại lệ riêng kế thừa từ lớp std::runtime_error và cách sử dụng throw, try, catch để xử lý lỗi.
 - Phần đã sử dụng:
@@ -41,36 +41,18 @@ public:
 + runtime_error là lớp ngoại lệ có sẵn trong thư viện C++.
 + Việc tạo lớp LoiTour giúp phân biệt lỗi liên quan đến quản lý tour với các lỗi khác trong chương trình.
 + Giúp mã nguồn dễ đọc, dễ quản lý và thuận tiện khi xử lý ngoại lệ riêng cho từng nghiệp vụ.
-- Lần 3: Tìm hiểu về hàm moven (ten)
-+ Công cụ: ChatGPT.
-+ Câu hỏi: Tại sao cần sử dụng move (ten) trong C++
-- Nội dung AI hỗ trợ: Giải thích cơ chế di chuyển dữ liệu (Move Semantics), cách hoạt động của std::move() và sự khác nhau giữa sao chép dữ liệu (Copy) với di chuyển dữ liệu (Move).
-- Phần đã sử dụng:
-+ Sử dụng kiến thức về std::move() trong lập trình C++.
-+ Hiểu được std::move() giúp chuyển một biểu thức sang dạng có thể được di chuyển (rvalue).
-+ Áp dụng std::move(ten) khi truyền dữ liệu vào hàm khởi tạo hoặc khi chuyển dữ liệu giữa các đối tượng.
-+ Sử dụng cơ chế di chuyển để hạn chế việc sao chép dữ liệu không cần thiết, đặc biệt đối với các đối tượng quản lý tài nguyên như std::string.
-- Ví dụ:
-#include <iostream>
-#include <string>
-#include <utility>
-using namespace std;
+## Lần 3:
+- Công cụ: CLAUDE
+- Vấn đề gặp phải: ngày lập hợp đồng in ra bị lệch so với ngày thật ở Việt Nam, hoặc phụ thuộc cài đặt múi giờ của máy
+- Câu hỏi đã đưa cho AI: "Làm sao lấy ngày hiện tại theo giờ Việt Nam dạng dd/mm/yyyy mà không dùng localtime và strftime?"]
+- AI đề xuất: Lấy số giây hệ thống bằng time(nullptr), cộng 7 giờ (7 * 3600) để ra giờ Việt Nam, chia 86400 để ra số ngày kể từ 1/1/1970, rồi đổi số ngày sang ngày/tháng/năm bằng thuật toán "civil from days". Hai chữ số ngày và tháng đượcghép bằng hàm phụ hai().
+- Phần nhóm đã dùng:Hàm homNay() và hàm phụ hai() trong QuanLyTour.cpp.
+- Phần nhóm đã sửa hoặc bác bỏ: Đặt múi giờ thành hằng LECH_GIO thay vìviết số trực tiếp; thêm chú thích tiếng Việt; không dùng strftime. 
+- Lý do: Múi giờ cố định UTC+7 nên kết quả đúng giờ Việt Nam, không phụ thuộc cài đặt máy; không dùng thư viện ngày giờ để giữ mã tự viết như yêu cầu của nhóm.
+- Giải thích thuật toán (để trả lời vấn đáp): Mốc đếm được dời sang 1/3 để ngày nhuận nằm cuối năm; lịch lặp lại sau mỗi 400 năm (146097 ngày); các phép trừ doe/1460, doe/36524, doe/146096 bù cho ngày nhuận; sau cùng đổi tháng về dạng thường và cộng thêm 1 năm nếu tháng là 1 hoặc 2.
+- Ngoài ra trong quá trình thực hiện nhóm 9 còn sử dụng AI để chỉnh sửa một vài lỗi nhỏ để có thể chạy được chương trình như lỗi chính tả mà nhóm không thể phát hiện ra.
 
-int main() {
-    string ten = "Ha Noi";
-    string tenMoi = move(ten);
 
-    cout << "Ten moi: " << tenMoi;
-    return 0;
-}
-- Phần đã sửa hoặc bác bỏ:
-+ Không sử dụng std::move() khi không cần thiết.
-+ Không hiểu std::move() là thao tác tự di chuyển dữ liệu ngay lập tức; nó chủ yếu cho phép sử dụng cơ chế move của đối tượng khi phù hợp.
-+ Kiểm tra lại đối tượng sau khi di chuyển và không phụ thuộc vào giá trị cũ của đối tượng đó.
-- Lý do:
-+ Giúp giảm các thao tác sao chép dữ liệu không cần thiết.
-+ Có thể cải thiện hiệu suất chương trình khi làm việc với các đối tượng có dữ liệu lớn.
-+ Giúp nhóm hiểu rõ hơn về quản lý bộ nhớ và cơ chế di chuyển dữ liệu trong C++.
 
 
 
