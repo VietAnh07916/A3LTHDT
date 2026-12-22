@@ -51,21 +51,7 @@ public:
 - Lý do: Múi giờ cố định UTC+7 nên kết quả đúng giờ Việt Nam, không phụ thuộc cài đặt máy; không dùng thư viện ngày giờ để giữ mã tự viết như yêu cầu của nhóm.
 - Giải thích thuật toán (để trả lời vấn đáp): Mốc đếm được dời sang 1/3 để ngày nhuận nằm cuối năm; lịch lặp lại sau mỗi 400 năm (146097 ngày); các phép trừ doe/1460, doe/36524, doe/146096 bù cho ngày nhuận; sau cùng đổi tháng về dạng thường và cộng thêm 1 năm nếu tháng là 1 hoặc 2.
 - Ngoài ra trong quá trình thực hiện nhóm 9 còn sử dụng AI để chỉnh sửa một vài lỗi nhỏ để có thể chạy được chương trình như lỗi chính tả mà nhóm không thể phát hiện ra.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+  
 
 
 
