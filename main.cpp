@@ -1,4 +1,4 @@
-// Chu de 8 - Quan ly tour du lich (INF211 - Lap trinh huong doi tuong)
+// Chu de 8 - Quan ly tour du lich
 #include <iostream>
 
 #include "NhapLieu.h"
@@ -8,7 +8,7 @@ using namespace std;
 using namespace nhap;
 
 static void hienMenu() {
-    cout << "\n            QUAN LY TOUR DU LICH          \n"
+    cout << "\n          QUAN LY TOUR DU LICH          \n"
          << " 1. Tao dich vu\n"
          << " 2. Tao goi tour\n"
          << " 3. Them thanh phan vao goi\n"
@@ -17,7 +17,7 @@ static void hienMenu() {
          << " 6. Lap hop dong\n"
          << " 7. Nap du lieu mau (Tour Da Nang 4N3D)\n"
          << " 0. Thoat\n"
-         << "--------------------------------------------\n";
+         << "------------------------------------------\n";
 }
 
 
@@ -29,7 +29,7 @@ static GoiTour* chonGoi(QuanLyTour& ql, const string& loiMoi) {
     return ds[static_cast<size_t>(docSo(loiMoi, 1, static_cast<long long>(ds.size()))) - 1];
 }
 
-// 1. Tao dich vu
+// Chuc nang Tao dich vu
 static void chucNangTaoDichVu(QuanLyTour& ql) {
     cout << "Loai dich vu:\n 1. Ve may bay\n 2. Ve xe\n 3. Khach san\n 4. Ve tham quan\n 0. Quay lai\n";
     long long c = docSo("Chon loai: ", 0, 4);
@@ -65,14 +65,14 @@ static void chucNangTaoDichVu(QuanLyTour& ql) {
     cout << "Da tao: " << moi.moTa() << '\n';
 }
 
-// 2. Tao goi tour
+// Chuc nang Tao goi tour
 static void chucNangTaoGoi(QuanLyTour& ql) {
     string ten = docChuoi("Ten goi tour: ");
     const ThanhPhanTour& moi = ql.themGoc(ThanhPhanFactory::taoGoi(ten));
     cout << "Da tao: " << moi.moTa() << '\n';
 }
 
-// 3. Them thanh phan vao goi
+// Chuc nang Them thanh phan vao goi
 static void chucNangThemVaoGoi(QuanLyTour& ql) {
     if (ql.soGoc() == 0) throw LoiTour("Chua co thanh phan nao de them. Hay tao dich vu hoac goi tour truoc.");
     if (ql.tatCaGoi().empty()) throw LoiTour("Chua co goi tour nao. Hay tao goi tour truoc (muc 2).");
@@ -84,13 +84,13 @@ static void chucNangThemVaoGoi(QuanLyTour& ql) {
     cout << "Da them \"" << tenThanhPhan << "\" vao goi \"" << dich->ten() << "\".\n";
 }
 
-// 4. In cau truc dang cay
+// Chuc nang In cau truc dang cay
 static void chucNangInCay(QuanLyTour& ql) {
     cout << "\n--- CAU TRUC CAY ---\n";
     ql.inTatCaCay();
 }
 
-// 5. Tinh gia theo so khach
+// Chuc nang Tinh gia theo so khach
 static void chucNangTinhGia(QuanLyTour& ql) {
     GoiTour* goi = chonGoi(ql, "Chon goi can tinh gia (so): ");
     if (goi->soThanhPhan() == 0) throw LoiTour("Goi \"" + goi->ten() + "\" chua co thanh phan nao nen khong the tinh gia.");
@@ -107,7 +107,7 @@ static void chucNangTinhGia(QuanLyTour& ql) {
         cout << "(Giam " << GoiTour::PHAN_TRAM_GIAM << "% khi tu " << GoiTour::NGUONG_NHOM << " khach tro len)\n";
 }
 
-// 6. Lap hop dong
+//  Chuc nang Lap hop dong
 static void chucNangLapHopDong(QuanLyTour& ql) {
     GoiTour* goi = chonGoi(ql, "Chon goi tour cho hop dong (so): ");
     if (goi->soThanhPhan() == 0) throw LoiTour("Goi \"" + goi->ten() + "\" chua co thanh phan nao nen khong the lap hop dong.");
@@ -118,7 +118,7 @@ static void chucNangLapHopDong(QuanLyTour& ql) {
     cout << "Tong doanh thu cac hop dong da lap: " << dinhDangTien(ql.tongDoanhThu()) << '\n';
 }
 
-// 7. Nap du lieu mau
+// Chuc nang Nap du lieu mau
 static void chucNangNapMau(QuanLyTour& ql) {
     ql.napDuLieuMau();
     cout << "Da nap \"Tour Da Nang 4N3D\" gom ve may bay, khach san, Combo Ba Na, Combo Hoi An.\n";
