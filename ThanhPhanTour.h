@@ -8,7 +8,6 @@
 #include <vector>
 
 class GoiTour;
-
 class LoiTour : public std::runtime_error {
 public:
     using std::runtime_error::runtime_error;
@@ -23,7 +22,6 @@ public:
     virtual ~ThanhPhanTour() = default;  
     ThanhPhanTour(const ThanhPhanTour&) = delete;
     ThanhPhanTour& operator=(const ThanhPhanTour&) = delete;
-
     virtual long long   tinhGia() const = 0;   
     virtual int         thoiLuong() const = 0;  
     virtual std::string moTa() const = 0;       
@@ -32,7 +30,6 @@ public:
     void inCay() const { in("", true, true); }
     virtual bool chua(const ThanhPhanTour* x) const { return this == x; }
     virtual void thuThapGoi(std::vector<GoiTour*>&) {}
-
     const std::string& ten() const { return ten_; }
 };
 
