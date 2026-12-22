@@ -1,5 +1,4 @@
 #include "ThanhPhanTour.h"
-
 #include "NhapLieu.h"
 
 using namespace std;
@@ -97,7 +96,6 @@ GoiTour::KetQuaGia GoiTour::baoGia(int soKhach) const {
     kq.phaiTra = kq.tongGoc - kq.tienGiam;
     return kq;
 }
-
 unique_ptr<ThanhPhanTour> ThanhPhanFactory::taoDichVu(LoaiThanhPhan loai, const ThongSoDichVu& ts) {
     switch (loai) {
         case LoaiThanhPhan::VeMayBay:
@@ -111,5 +109,4 @@ unique_ptr<ThanhPhanTour> ThanhPhanFactory::taoDichVu(LoaiThanhPhan loai, const 
     }
     throw LoiTour("Loai dich vu khong hop le.");
 }
-
 unique_ptr<GoiTour> ThanhPhanFactory::taoGoi(const string& ten) { return unique_ptr<GoiTour>(new GoiTour(ten)); }
