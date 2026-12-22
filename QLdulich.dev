@@ -34,19 +34,19 @@ UnitCount=7
 [VersionInfo]
 Major=1
 Minor=0
-Release=0
-Build=0
+Release=1
+Build=1
 LanguageID=1033
 CharsetID=1252
-CompanyName=
-FileVersion=1.0.0.0
-FileDescription=Developed using the Dev-C++ IDE
+CompanyName=Nhom A3 LTHDT
+FileVersion=1.0.1.1
+FileDescription=Chuong trinh Quan ly Tour du lich (De tai 8)
 InternalName=
 LegalCopyright=
 LegalTrademarks=
 OriginalFilename=
-ProductName=
-ProductVersion=1.0.0.0
+ProductName=QLdulich
+ProductVersion=1.0.1.1
 AutoIncBuildNr=0
 SyncProduct=1
 
