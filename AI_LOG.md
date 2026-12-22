@@ -15,7 +15,7 @@ NHẬT KÝ SỬ DỤNG AI
 + Hàm hủy ảo giúp tránh tình trạng chỉ gọi hàm hủy của lớp cơ sở khi xóa đối tượng lớp dẫn xuất thông qua con trỏ lớp cơ sở.
 + Đảm bảo tài nguyên được giải phóng đầy đủ, hạn chế rò rỉ bộ nhớ và giúp chương trình hoạt động an toàn hơn.
 Lần 2: Tìm hiểu về lớp ngoại lệ LoiTour
-- Công cụ: ChatGPT.
+- Công cụ: Claude.
 - Câu hỏi: Tại sao cần tạo lớp LoiTour khi đã có runtime_error?
 - Nội dung AI hỗ trợ: Giải thích về ngoại lệ tự định nghĩa trong C++, cách xây dựng một lớp ngoại lệ riêng kế thừa từ lớp std::runtime_error và cách sử dụng throw, try, catch để xử lý lỗi.
 - Phần đã sử dụng:
